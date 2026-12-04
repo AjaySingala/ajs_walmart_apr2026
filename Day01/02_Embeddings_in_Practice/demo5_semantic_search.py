@@ -22,10 +22,10 @@ client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 # Step 1: Document Corpus
 # -----------------------------
 documents = [
-    "Walmart uses AI to optimize inventory management.",
     "Customer demand forecasting improves supply chain efficiency.",
     "AI chatbots enhance customer support experience.",
-    "Retail analytics helps in pricing optimization."
+    "Retail analytics helps in pricing optimization.",
+    "Walmart uses AI to optimize inventory management.",
 ]
 
 # -----------------------------
@@ -36,7 +36,7 @@ response = client.embeddings.create(
     input=documents
 )
 
-# Create vector store
+# Create vector store. In-memory.
 vector_store = []
 
 for i, emb in enumerate(response.data):

@@ -71,8 +71,8 @@ def rag_search(query: str) -> str:
         return "NO_CONTEXT"
 
     # 🔥 KEY LOGIC: threshold
-    # threshold = 0.5  # adjust for demo
-    threshold = 1.2  # adjust for demo
+    threshold = 0.5  # adjust for demo
+    # threshold = 1.2  # adjust for demo
     # NOTE:
     # FAISS returns distance, not similarity.
     # Lower score = More similar.
@@ -306,6 +306,20 @@ def estimate_cost(input_text: str, output_text: str):
         "cost_per_1k_queries": f"${(total_cost * 1000):.4f}"
     }
 
+# Tool routing
+def post_tool_router(state: AgentState):
+    # print(f"\n post_tool_router...")
+    last_msg = state["messages"][-1]
+    retry_count = state.get("retry_count", 0)
+
+    if "NO_CONTEXT" in str(last_msg):
+        if retry_count < MAX_RETRIES:
+            return "retry"
+        else:
+            return "agent"
+
+    return "agent"
+
 # -------------------------
 # BUILD GRAPH (EXTENDED)
 # -------------------------
@@ -324,21 +338,6 @@ graph.add_conditional_edges(
     should_continue,
     {"tools": "tools", END: "evaluate"},
 )
-
-# Tool routing
-def post_tool_router(state: AgentState):
-    # print(f"\n post_tool_router...")
-    last_msg = state["messages"][-1]
-    retry_count = state.get("retry_count", 0)
-
-    if "NO_CONTEXT" in str(last_msg):
-        if retry_count < MAX_RETRIES:
-            return "retry"
-        else:
-            return "agent"
-
-    return "agent"
-
 
 graph.add_conditional_edges(
     "tools",

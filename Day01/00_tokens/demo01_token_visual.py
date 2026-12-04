@@ -31,18 +31,18 @@ print("Original Text:\n", text)
 print("\nToken IDs:\n", tokens)
 print("\nDecoded Tokens:\n", decoded_tokens)
 
-# STEP 2: Ask model how it interprets relationships (attention intuition).
-response = client.chat.completions.create(
-    model="gpt-4o-mini",  # your deployment name
-    messages=[
-        {"role": "system", "content": "Explain how words in a sentence relate to each other."},
-        {"role": "user", "content": "AI transforms business decision making."}
-    ],
-    temperature=0
-)
+# # STEP 2: Ask model how it interprets relationships (attention intuition).
+# response = client.chat.completions.create(
+#     model="gpt-4o-mini",  # your deployment name
+#     messages=[
+#         {"role": "system", "content": "Explain how words in a sentence relate to each other."},
+#         {"role": "user", "content": "AI transforms business decision making."}
+#     ],
+#     temperature=0
+# )
 
-print("\n")
-print(response.choices[0].message.content)
+# print("\n")
+# print(response.choices[0].message.content)
 
 # # STEP 3: Visual attention heatmap.
 # import numpy as np
@@ -76,12 +76,12 @@ print(response.choices[0].message.content)
 # plt.ylabel("Current word")
 # plt.show()
 
-# # STEP 4: Token count → cost awareness.
-# prompt = "Explain how AI helps in fraud detection in banking."
+# STEP 4: Token count → cost awareness.
+prompt = "Explain how AI helps in fraud detection in banking."
 
-# tokens = encoding.encode(prompt)
+tokens = encoding.encode(prompt)
 
-# print("\nPrompt:", prompt)
-# print("Token count:", len(tokens))
-# # for t in tokens:
-# #     print(f"{t} -> '{encoding.decode([t])}'")
+print("\nPrompt:", prompt)
+print("Token count:", len(tokens))
+for t in tokens:
+    print(f"{t} -> '{encoding.decode([t])}'")

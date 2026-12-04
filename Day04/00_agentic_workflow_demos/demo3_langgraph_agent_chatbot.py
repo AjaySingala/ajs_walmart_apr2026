@@ -9,9 +9,9 @@ from langchain_community.vectorstores import FAISS
 
 from langchain_core.tools import tool
 from langchain_core.messages import BaseMessage, HumanMessage
-from langgraph.graph.message import add_messages
 
 # LangGraph
+from langgraph.graph.message import add_messages
 from langgraph.graph import StateGraph, END
 from langgraph.prebuilt import ToolNode
 
@@ -87,6 +87,7 @@ def rag_search(query: str) -> str:
     
     results = vectorstore.similarity_search_with_score(query, k=5)
 
+    print("\n Tool: rag_search()...")
     print("\n --- Retrieved Content ---")
     for doc, score in results:
         print(f"content: {doc.page_content} (Score: {score})")
@@ -255,7 +256,7 @@ def post_tool_router(state: AgentState):
     return "agent"
 
 # -------------------------
-# BUILD GRAPH
+# BUILD GRAPH -> Orchestrator
 # -------------------------
 graph = StateGraph(AgentState)
 

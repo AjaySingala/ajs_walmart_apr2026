@@ -20,12 +20,12 @@ client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 # Load document.
 print(f"\n Load document...")
-filename = "company_policy.txt" 
-# filename = "news.txt" 
+# filename = "company_policy.txt" 
+filename = "news.txt" 
 with open(filename, "r", encoding="utf-8") as f:
     document = f.read()
 
-# Chunking.
+# Chunking - newline.
 print(f"\n Chunking...")
 chunks = document.split("\n")
 
@@ -57,7 +57,7 @@ query = "What is the meal allowance for employees?"
 # query = "What is the news on Iran?"
 # query = "What is Today's news on Iran?"
 # query = "What can you tell me about diesel?"
-# query = "Did anything happen in Japan?"
+query = "Did anything happen in Japan?"
 
 # Embed query.
 print(f"\n Embed query...")
@@ -88,6 +88,7 @@ Question:
 
 Describe the answer in an elaborate and easy to understand way. 
 """
+
 
 # # Another prompt with a different answer.
 # augmented_prompt = f"""

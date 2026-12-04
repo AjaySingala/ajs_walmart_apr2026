@@ -42,6 +42,7 @@ retriever = vectorstore.as_retriever(search_kwargs={"k": 2})
 @tool
 def rag_search(query: str) -> str:
     """Search company policies"""
+    # """Search weather websites"""
     print(f"\n Tool: rag_search()...")
     docs = retriever.invoke(query)
     if not docs:

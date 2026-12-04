@@ -101,7 +101,7 @@ def demo_4_threshold():
     query = "What is the leave policy?"
 
     results = common_setup_faiss.vectorstore.similarity_search_with_score(query, k=5)
-    # print(f"\n Resuls: {results}")
+    print(f"\n Resuls: {results}")
 
     original_context = ""
     for doc, score in results:
@@ -110,6 +110,7 @@ def demo_4_threshold():
     threshold = 0.5  # NOTE: FAISS (default in LangChain) uses DISTANCE, not similarity
     # threshold = 1.10  # Tune this live.
     # For "distance", lower is better.
+    print(f"\n Threshold value: {threshold}")
     filtered_docs = [doc for doc, score in results if score < threshold]
 
     # # To convert to similarity from distance.
